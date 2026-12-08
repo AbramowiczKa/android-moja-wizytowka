@@ -1,0 +1,193 @@
+<html>
+<head>
+<title>MainActivity.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MainActivity.kt</font>
+</center></td></tr></table>
+<pre>
+<span class="s1">package </span><span class="s0">com</span><span class="s2">.</span><span class="s0">example</span><span class="s2">.</span><span class="s0">myapplication</span>
+
+<span class="s0">import android</span><span class="s2">.</span><span class="s0">os</span><span class="s2">.</span><span class="s0">Bundle</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">activity</span><span class="s2">.</span><span class="s0">ComponentActivity</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">activity</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">setContent</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">foundation</span><span class="s2">.</span><span class="s0">background</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">foundation</span><span class="s2">.</span><span class="s0">layout</span><span class="s2">.*</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">foundation</span><span class="s2">.</span><span class="s0">shape</span><span class="s2">.</span><span class="s0">RoundedCornerShape</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">material3</span><span class="s2">.</span><span class="s0">MaterialTheme</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">material3</span><span class="s2">.</span><span class="s0">Text</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">runtime</span><span class="s2">.</span><span class="s0">Composable</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">Alignment</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">Modifier</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">graphics</span><span class="s2">.</span><span class="s0">Color</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">text</span><span class="s2">.</span><span class="s0">font</span><span class="s2">.</span><span class="s0">FontWeight</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">tooling</span><span class="s2">.</span><span class="s0">preview</span><span class="s2">.</span><span class="s0">Preview</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">unit</span><span class="s2">.</span><span class="s0">dp</span>
+<span class="s0">import androidx</span><span class="s2">.</span><span class="s0">compose</span><span class="s2">.</span><span class="s0">ui</span><span class="s2">.</span><span class="s0">unit</span><span class="s2">.</span><span class="s0">sp</span>
+
+<span class="s0">private </span><span class="s1">val </span><span class="s0">Navy </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF101B35</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">Blue </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF243E70</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">CardBlue </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF1D2D4D</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">LightBlue </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF60A5FA</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">Green </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF6EE7B7</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">White </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFFFFFFFF</span><span class="s2">)</span>
+<span class="s0">private </span><span class="s1">val </span><span class="s0">Muted </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFFCBD5E1</span><span class="s2">)</span>
+
+<span class="s1">class </span><span class="s0">MainActivity : ComponentActivity</span><span class="s2">() {</span>
+    <span class="s0">override </span><span class="s1">fun </span><span class="s0">onCreate</span><span class="s2">(</span><span class="s0">savedInstanceState: Bundle?</span><span class="s2">) {</span>
+        <span class="s1">super</span><span class="s2">.</span><span class="s0">onCreate</span><span class="s2">(</span><span class="s0">savedInstanceState</span><span class="s2">)</span>
+
+        <span class="s0">setContent </span><span class="s2">{</span>
+            <span class="s0">MaterialTheme </span><span class="s2">{</span>
+                <span class="s0">MojaKlasaScreen</span><span class="s2">()</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s1">fun </span><span class="s0">MojaKlasaScreen</span><span class="s2">() {</span>
+    <span class="s0">Column</span><span class="s2">(</span>
+        <span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span>
+            <span class="s2">.</span><span class="s0">fillMaxSize</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s0">background</span><span class="s2">(</span><span class="s0">Navy</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s0">padding</span><span class="s2">(</span><span class="s3">20</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">),</span>
+        <span class="s0">verticalArrangement </span><span class="s2">= </span><span class="s0">Arrangement</span><span class="s2">.</span><span class="s0">spacedBy</span><span class="s2">(</span><span class="s3">16</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+
+        <span class="s4">// Nagłówek</span>
+        <span class="s0">Column</span><span class="s2">(</span>
+            <span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span>
+                <span class="s2">.</span><span class="s0">fillMaxWidth</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s0">background</span><span class="s2">(</span><span class="s0">Blue</span><span class="s2">, </span><span class="s0">RoundedCornerShape</span><span class="s2">(</span><span class="s3">20</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s0">padding</span><span class="s2">(</span><span class="s3">20</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">)</span>
+        <span class="s2">) {</span>
+            <span class="s0">Text</span><span class="s2">(</span>
+                <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;🎓 MOJA KLASA&quot;</span><span class="s2">,</span>
+                <span class="s0">color </span><span class="s2">= </span><span class="s0">White</span><span class="s2">,</span>
+                <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">27</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+                <span class="s0">fontWeight </span><span class="s2">= </span><span class="s0">FontWeight</span><span class="s2">.</span><span class="s0">Bold</span>
+            <span class="s2">)</span>
+
+            <span class="s0">Text</span><span class="s2">(</span>
+                <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;Witaj w moim szkolnym świecie!&quot;</span><span class="s2">,</span>
+                <span class="s0">color </span><span class="s2">= </span><span class="s0">Muted</span><span class="s2">,</span>
+                <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">14</span><span class="s2">.</span><span class="s0">sp</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// Imię i nazwisko</span>
+        <span class="s0">KartaInformacji</span><span class="s2">(</span>
+            <span class="s0">tytul </span><span class="s2">= </span><span class="s5">&quot;👩 UCZENNICA&quot;</span><span class="s2">,</span>
+            <span class="s0">tekst </span><span class="s2">= </span><span class="s5">&quot;Kasia Abramowicz&quot;</span><span class="s2">,</span>
+            <span class="s0">kolor </span><span class="s2">= </span><span class="s0">CardBlue</span><span class="s2">,</span>
+            <span class="s0">kolorTekstu </span><span class="s2">= </span><span class="s0">LightBlue</span>
+        <span class="s2">)</span>
+
+        <span class="s4">// Szkoła</span>
+        <span class="s0">KartaInformacji</span><span class="s2">(</span>
+            <span class="s0">tytul </span><span class="s2">= </span><span class="s5">&quot;🏫 MOJA SZKOŁA&quot;</span><span class="s2">,</span>
+            <span class="s0">tekst </span><span class="s2">= </span><span class="s5">&quot;Technikum Technologii Cyfrowych w Szczecinie&quot;</span><span class="s2">,</span>
+            <span class="s0">kolor </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF253B62</span><span class="s2">),</span>
+            <span class="s0">kolorTekstu </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFFA5B4FC</span><span class="s2">)</span>
+        <span class="s2">)</span>
+
+        <span class="s4">// Klasa</span>
+        <span class="s0">KartaInformacji</span><span class="s2">(</span>
+            <span class="s0">tytul </span><span class="s2">= </span><span class="s5">&quot;👥 MOJA KLASA&quot;</span><span class="s2">,</span>
+            <span class="s0">tekst </span><span class="s2">= </span><span class="s5">&quot;5&quot;</span><span class="s2">,</span>
+            <span class="s0">kolor </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF174A48</span><span class="s2">),</span>
+            <span class="s0">kolorTekstu </span><span class="s2">= </span><span class="s0">Green</span>
+        <span class="s2">)</span>
+
+        <span class="s4">// Kierunek</span>
+        <span class="s0">Column</span><span class="s2">(</span>
+            <span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span>
+                <span class="s2">.</span><span class="s0">fillMaxWidth</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s0">background</span><span class="s2">(</span><span class="s0">CardBlue</span><span class="s2">, </span><span class="s0">RoundedCornerShape</span><span class="s2">(</span><span class="s3">20</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">))</span>
+                <span class="s2">.</span><span class="s0">padding</span><span class="s2">(</span><span class="s3">18</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">),</span>
+            <span class="s0">verticalArrangement </span><span class="s2">= </span><span class="s0">Arrangement</span><span class="s2">.</span><span class="s0">spacedBy</span><span class="s2">(</span><span class="s3">8</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">)</span>
+        <span class="s2">) {</span>
+            <span class="s0">Text</span><span class="s2">(</span>
+                <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;💻 KIERUNEK KSZTAŁCENIA&quot;</span><span class="s2">,</span>
+                <span class="s0">color </span><span class="s2">= </span><span class="s0">Green</span><span class="s2">,</span>
+                <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">12</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+                <span class="s0">fontWeight </span><span class="s2">= </span><span class="s0">FontWeight</span><span class="s2">.</span><span class="s0">Bold</span>
+            <span class="s2">)</span>
+
+            <span class="s0">Text</span><span class="s2">(</span>
+                <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;Technik informatyk&quot;</span><span class="s2">,</span>
+                <span class="s0">color </span><span class="s2">= </span><span class="s0">White</span><span class="s2">,</span>
+                <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">21</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+                <span class="s0">fontWeight </span><span class="s2">= </span><span class="s0">FontWeight</span><span class="s2">.</span><span class="s0">SemiBold</span>
+            <span class="s2">)</span>
+
+            <span class="s0">Text</span><span class="s2">(</span>
+                <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;Uczę się programowania, tworzenia aplikacji, obsługi systemów komputerowych i baz danych.&quot;</span><span class="s2">,</span>
+                <span class="s0">color </span><span class="s2">= </span><span class="s0">Muted</span><span class="s2">,</span>
+                <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">15</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+                <span class="s0">lineHeight </span><span class="s2">= </span><span class="s3">23</span><span class="s2">.</span><span class="s0">sp</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+
+        <span class="s0">Spacer</span><span class="s2">(</span><span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span><span class="s2">.</span><span class="s0">weight</span><span class="s2">(</span><span class="s3">1f</span><span class="s2">))</span>
+
+        <span class="s0">Text</span><span class="s2">(</span>
+            <span class="s0">text </span><span class="s2">= </span><span class="s5">&quot;MOJA KLASA • SZCZECIN • 2026&quot;</span><span class="s2">,</span>
+            <span class="s0">color </span><span class="s2">= </span><span class="s0">Color</span><span class="s2">(</span><span class="s3">0xFF94A3B8</span><span class="s2">),</span>
+            <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">12</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+            <span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span><span class="s2">.</span><span class="s0">align</span><span class="s2">(</span><span class="s0">Alignment</span><span class="s2">.</span><span class="s0">CenterHorizontally</span><span class="s2">)</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s1">fun </span><span class="s0">KartaInformacji</span><span class="s2">(</span>
+    <span class="s0">tytul: String</span><span class="s2">,</span>
+    <span class="s0">tekst: String</span><span class="s2">,</span>
+    <span class="s0">kolor: Color</span><span class="s2">,</span>
+    <span class="s0">kolorTekstu: Color</span>
+<span class="s2">) {</span>
+    <span class="s0">Column</span><span class="s2">(</span>
+        <span class="s0">modifier </span><span class="s2">= </span><span class="s0">Modifier</span>
+            <span class="s2">.</span><span class="s0">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s0">background</span><span class="s2">(</span><span class="s0">kolor</span><span class="s2">, </span><span class="s0">RoundedCornerShape</span><span class="s2">(</span><span class="s3">18</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">))</span>
+            <span class="s2">.</span><span class="s0">padding</span><span class="s2">(</span><span class="s3">18</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">),</span>
+        <span class="s0">verticalArrangement </span><span class="s2">= </span><span class="s0">Arrangement</span><span class="s2">.</span><span class="s0">spacedBy</span><span class="s2">(</span><span class="s3">7</span><span class="s2">.</span><span class="s0">dp</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s0">Text</span><span class="s2">(</span>
+            <span class="s0">text </span><span class="s2">= </span><span class="s0">tytul</span><span class="s2">,</span>
+            <span class="s0">color </span><span class="s2">= </span><span class="s0">kolorTekstu</span><span class="s2">,</span>
+            <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">12</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+            <span class="s0">fontWeight </span><span class="s2">= </span><span class="s0">FontWeight</span><span class="s2">.</span><span class="s0">Bold</span>
+        <span class="s2">)</span>
+
+        <span class="s0">Text</span><span class="s2">(</span>
+            <span class="s0">text </span><span class="s2">= </span><span class="s0">tekst</span><span class="s2">,</span>
+            <span class="s0">color </span><span class="s2">= </span><span class="s0">White</span><span class="s2">,</span>
+            <span class="s0">fontSize </span><span class="s2">= </span><span class="s3">20</span><span class="s2">.</span><span class="s0">sp</span><span class="s2">,</span>
+            <span class="s0">fontWeight </span><span class="s2">= </span><span class="s0">FontWeight</span><span class="s2">.</span><span class="s0">SemiBold</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">@Preview</span><span class="s2">(</span><span class="s0">showBackground </span><span class="s2">= </span><span class="s1">true</span><span class="s2">)</span>
+<span class="s0">@Composable</span>
+<span class="s1">fun </span><span class="s0">MojaKlasaPreview</span><span class="s2">() {</span>
+    <span class="s0">MojaKlasaScreen</span><span class="s2">()</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
